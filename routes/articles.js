@@ -6,5 +6,8 @@ const ArticleControllerClass = require('../controllers/article');
 const articleController = new ArticleControllerClass();
 
 router.get('/', (req, res) => articleController.getAllArticles(req, res));
+router.get('/article/:slug', (req, res) =>
+  articleController.getArticleBySlug(req, res)
+);
 
 module.exports = router;
