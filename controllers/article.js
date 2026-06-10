@@ -53,6 +53,15 @@ class ArticleController {
       article: { id: req.params.id, ...updatedArticle },
     });
   }
+
+  async deleteArticle(req, res) {
+    const affectedRows = await articleModel.delete(req.params.id);
+
+    res.status(201).json({
+      message: `deleted article with id ${req.params.id}`,
+      affectedRows,
+    });
+  }
 }
 
 module.exports = ArticleController;
